@@ -47,6 +47,7 @@ function drawConnectors(pairs, buttons, chosen) {
   }
   const scale = positions.values().next().value.width / 36;
   const colors = getComputedStyle(graph);
+  const maxDepth = Number.parseFloat(colors.getPropertyValue("--connector-depth")) || Infinity;
   for (const count of [0, 1, 2]) {
     context.globalAlpha = count === 0 ? 0.35 : 1;
     context.lineWidth = [2.2, 3, 7.2][count] * scale;
@@ -60,7 +61,7 @@ function drawConnectors(pairs, buttons, chosen) {
         const left = Math.min(a.x, b.x), right = Math.max(a.x, b.x);
         const chord = right - left;
         if (chord === 0) continue;
-        const depth = Math.min(chord / 2, 74 * scale, 28 * scale + chord * 0.078);
+        const depth = Math.min(maxDepth, chord / 2, 74 * scale, 28 * scale + chord * 0.078);
         const radius = chord ** 2 / (8 * depth) + depth / 2;
         const y = a.bottom - 1;
         const centerX = (left + right) / 2;

@@ -226,22 +226,48 @@ canvas {
     height: 100dvw;
     max-width: none;
     margin: 0;
-    overflow: auto;
-    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px;
+    overflow: hidden;
+    border: 0;
     border-radius: 0;
     transform: rotate(90deg);
     transform-origin: top left;
   }
 
   #graph {
-    --arc-space: 54px;
-    gap: 48px;
+    --arc-space: 38px;
+    --connector-depth: 34;
+    flex: none;
+    gap: 38px;
+    justify-items: stretch;
+    margin-top: 6px;
+    padding-top: 0;
   }
 
   .top-row {
     flex-direction: row;
-    gap: 24px;
+    gap: var(--gap);
   }
 
-  #professions { width: auto; }
+  #professions {
+    flex: 8;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .range-and-elite { flex: 3; gap: var(--gap); }
+  #ranges { flex: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #elite { flex: 1; grid-template-columns: minmax(0, 1fr); }
+
+  #traits { grid-template-columns: repeat(16, minmax(0, 1fr)); }
+
+  .tag { height: 40px; }
+
+  .results {
+    min-height: 0;
+    margin-bottom: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
 }
