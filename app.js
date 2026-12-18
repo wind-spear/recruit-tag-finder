@@ -1,7 +1,5 @@
 import { createRecruitment, fullTag, PROFESSIONS, RANGES, TOP_TAG } from "./recruitment.mjs";
 
-const clearButton = document.querySelector("#clear");
-const selection = document.querySelector("#selection");
 const loadStatus = document.querySelector("#load-status");
 const graph = document.querySelector("#graph");
 const canvas = graph.querySelector("canvas");
@@ -91,11 +89,6 @@ function mount(model) {
       button.disabled = !enabled;
       button.dataset.accent = accent;
     }
-    clearButton.disabled = chosen.size === 0;
-    selection.textContent = chosen.size > 0
-      ? [...chosen].map(fullTag).join("、") + `（${chosen.size}/5）`
-      : "0/5";
-
     const sections = model.refinements(chosen).map(lines => {
       const section = document.createElement("section");
       for (const line of lines) {
@@ -138,12 +131,11 @@ function mount(model) {
 
   traits.style.setProperty("--trait-columns", Math.max(otherTraits.childElementCount, singleTraits.childElementCount));
 
-  clearButton.addEventListener("click", clear);
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") clear();
   });
   document.addEventListener("click", event => {
-    if (!event.target.closest("button, #results, header, .selection")) clear();
+    if (!event.target.closest("button, #results")) clear();
   });
   const redraw = () => drawConnectors(model.pairs, buttons, chosen);
   new ResizeObserver(redraw).observe(graph);

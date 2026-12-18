@@ -50,19 +50,6 @@ main {
   background: var(--surface);
 }
 
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-h1 {
-  margin: 0;
-  font-size: clamp(1.2rem, 3vw, 1.65rem);
-  letter-spacing: 0.02em;
-}
-
 button {
   color: inherit;
   font: inherit;
@@ -84,17 +71,7 @@ button:focus-visible {
   outline-color: var(--pressed);
 }
 
-#clear {
-  flex: none;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--neutral);
-  font-size: 0.875rem;
-}
-
-.selection, #load-status {
+#load-status {
   margin: 8px 0 0;
   color: var(--muted);
   font-size: 0.875rem;
@@ -109,8 +86,7 @@ button:focus-visible {
   display: grid;
   gap: 80px;
   justify-items: center;
-  padding: 20px 0 var(--arc-space);
-  margin-top: 16px;
+  padding: 0 0 var(--arc-space);
 }
 
 #graph[hidden] { display: none; }
@@ -253,8 +229,6 @@ canvas {
     flex: none;
     gap: var(--trait-row-gap);
     justify-items: stretch;
-    margin-top: 6px;
-    padding-top: 0;
   }
 
   .top-row {
