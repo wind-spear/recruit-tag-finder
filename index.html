@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>公開求人 タグ判定</title>
+  <link rel="icon" href="./assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>公開求人 タグ判定</h1>
+      <button id="clear" type="button" disabled>クリア</button>
+    </header>
+    <p id="selection" class="selection" role="status">タグを最大5つ選択</p>
+    <noscript><p>このアプリを使うには JavaScript を有効にしてください。</p></noscript>
+    <p id="load-status" role="status">求人データを読み込んでいます…</p>
+    <div id="graph" hidden>
+      <canvas aria-hidden="true"></canvas>
+      <div class="top-row">
+        <div id="professions" class="tag-group" role="group" aria-label="職業"></div>
+        <div class="range-and-elite">
+          <div id="ranges" class="tag-group" role="group" aria-label="配置"></div>
+          <div id="elite" class="tag-group"></div>
+        </div>
+      </div>
+      <div id="traits" class="tag-group" role="group" aria-label="特性"></div>
+    </div>
+    <div id="results" class="results" aria-live="polite"></div>
+    <ul class="legend" id="legend" aria-label="凡例" hidden>
+      <li><span class="legend-single"></span>単独で★4以上</li>
+      <li><span class="legend-four"></span>★4以上の組み合わせ</li>
+      <li><span class="legend-five"></span>★5の組み合わせ</li>
+    </ul>
+  </main>
+</body>
+</html>
