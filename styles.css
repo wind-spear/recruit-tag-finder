@@ -253,7 +253,7 @@ canvas {
     align-items: end;
   }
 
-  .tag { height: 40px; }
+  .tag { height: clamp(48px, 14dvw, 56px); }
 
   .results {
     min-height: 0;
