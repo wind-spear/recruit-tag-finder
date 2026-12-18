@@ -16,7 +16,7 @@
       <h1>公開求人 タグ判定</h1>
       <button id="clear" type="button" disabled>クリア</button>
     </header>
-    <p id="selection" class="selection" role="status">タグを最大5つ選択</p>
+    <p id="selection" class="selection" role="status">0/5</p>
     <noscript><p>このアプリを使うには JavaScript を有効にしてください。</p></noscript>
     <p id="load-status" role="status">求人データを読み込んでいます…</p>
     <div id="graph" hidden>
@@ -31,11 +31,6 @@
       <div id="traits" class="tag-group" role="group" aria-label="特性"></div>
     </div>
     <div id="results" class="results" aria-live="polite"></div>
-    <ul class="legend" id="legend" aria-label="凡例" hidden>
-      <li><span class="legend-single"></span>単独で★4以上</li>
-      <li><span class="legend-four"></span>★4以上の組み合わせ</li>
-      <li><span class="legend-five"></span>★5の組み合わせ</li>
-    </ul>
   </main>
 </body>
 </html>

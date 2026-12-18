@@ -186,38 +186,6 @@ canvas {
 .results p { margin: 0; }
 .results p + p { margin-top: 4px; }
 
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 18px;
-  margin: 0;
-  padding: 0;
-  color: var(--muted);
-  font-size: 0.75rem;
-  list-style: none;
-}
-
-.legend li {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.legend span {
-  width: 15px;
-  border-radius: 2px;
-  border-bottom: 3px solid var(--purple);
-}
-
-.legend .legend-single {
-  width: 10px;
-  height: 10px;
-  border: 2px solid var(--purple);
-}
-
-.legend .legend-five { border-color: var(--orange); }
-
 @media (max-width: 970px) {
   #graph { --tag-width: clamp(36px, 4.7vw, 44px); --gap: 6px; }
 }

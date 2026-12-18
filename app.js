@@ -6,7 +6,6 @@ const loadStatus = document.querySelector("#load-status");
 const graph = document.querySelector("#graph");
 const canvas = graph.querySelector("canvas");
 const results = document.querySelector("#results");
-const legend = document.querySelector("#legend");
 const professions = document.querySelector("#professions");
 const ranges = document.querySelector("#ranges");
 const elite = document.querySelector("#elite");
@@ -87,7 +86,7 @@ function mount(model) {
     clearButton.disabled = chosen.size === 0;
     selection.textContent = chosen.size > 0
       ? [...chosen].map(fullTag).join("、") + `（${chosen.size}/5）`
-      : "タグを最大5つ選択";
+      : "0/5";
 
     const sections = model.refinements(chosen).map(lines => {
       const section = document.createElement("section");
@@ -133,7 +132,7 @@ function mount(model) {
     if (event.key === "Escape") clear();
   });
   document.addEventListener("click", event => {
-    if (!event.target.closest("button, #results, header, .selection, .legend")) clear();
+    if (!event.target.closest("button, #results, header, .selection")) clear();
   });
   const redraw = () => drawConnectors(model.pairs, buttons, chosen);
   new ResizeObserver(redraw).observe(graph);
@@ -141,7 +140,6 @@ function mount(model) {
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
   loadStatus.hidden = true;
   graph.hidden = false;
-  legend.hidden = false;
   render();
 }
 
