@@ -137,6 +137,17 @@ canvas {
   gap: var(--gap);
 }
 
+#traits {
+  display: grid;
+  width: 100%;
+  gap: var(--trait-row-gap, 62px);
+}
+
+#traits .tag-group {
+  justify-content: center;
+  --tag-width: min(var(--trait-width, 44px), calc((100% - (var(--trait-columns) - 1) * var(--gap)) / var(--trait-columns)));
+}
+
 .tag {
   display: grid;
   min-width: 0;
@@ -205,8 +216,7 @@ canvas {
   }
 
   .range-and-elite { gap: 26px; }
-  #professions, #traits { grid-template-columns: repeat(8, var(--tag-width)); width: 100%; justify-content: center; }
-  #traits { grid-auto-flow: row; row-gap: 62px; }
+  #professions { grid-template-columns: repeat(8, var(--tag-width)); width: 100%; justify-content: center; }
   #ranges, #elite { --tag-width: 44px; }
   .tag { font-size: 1.125rem; }
   .results { max-height: none; overflow: visible; }
@@ -237,10 +247,11 @@ canvas {
   }
 
   #graph {
-    --arc-space: 38px;
-    --connector-depth: 34;
+    --trait-row-gap: clamp(22px, 7dvw, 36px);
+    --arc-space: var(--trait-row-gap);
+    --connector-depth: 20;
     flex: none;
-    gap: 38px;
+    gap: var(--trait-row-gap);
     justify-items: stretch;
     margin-top: 6px;
     padding-top: 0;
@@ -260,7 +271,7 @@ canvas {
   #ranges { flex: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #elite { flex: 1; grid-template-columns: minmax(0, 1fr); }
 
-  #traits { grid-template-columns: repeat(16, minmax(0, 1fr)); }
+  #traits { --trait-width: 100%; }
 
   .tag { height: 40px; }
 

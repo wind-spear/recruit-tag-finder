@@ -10,6 +10,8 @@ const professions = document.querySelector("#professions");
 const ranges = document.querySelector("#ranges");
 const elite = document.querySelector("#elite");
 const traits = document.querySelector("#traits");
+const otherTraits = document.querySelector("#other-traits");
+const singleTraits = document.querySelector("#single-traits");
 
 async function loadJSON(path) {
   const response = await fetch(new URL(path, import.meta.url));
@@ -118,7 +120,8 @@ function mount(model) {
     button.type = "button";
     button.className = "tag";
     button.dataset.tag = tag;
-    if (model.singles.has(tag)) button.dataset.border = "four";
+    const isSingle = model.singles.has(tag);
+    if (isSingle) button.dataset.border = "four";
     if (tag === TOP_TAG) button.dataset.border = "five";
     button.title = fullTag(tag);
     button.setAttribute("aria-label", button.title);
@@ -129,9 +132,11 @@ function mount(model) {
       render();
     });
     buttons.set(tag, button);
-    const group = tag === TOP_TAG ? elite : PROFESSIONS.has(tag) ? professions : RANGES.has(tag) ? ranges : traits;
+    const group = tag === TOP_TAG ? elite : PROFESSIONS.has(tag) ? professions : RANGES.has(tag) ? ranges : isSingle ? singleTraits : otherTraits;
     group.append(button);
   }
+
+  traits.style.setProperty("--trait-columns", Math.max(otherTraits.childElementCount, singleTraits.childElementCount));
 
   clearButton.addEventListener("click", clear);
   document.addEventListener("keydown", event => {
