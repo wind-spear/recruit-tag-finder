@@ -223,6 +223,8 @@ canvas {
   }
 
   #graph {
+    --phone-tag-width: calc((100cqw - 10 * var(--gap)) / 11);
+    container-type: inline-size;
     --trait-row-gap: clamp(22px, 7dvw, 36px);
     --arc-space: var(--trait-row-gap);
     --connector-depth: 20;
@@ -238,16 +240,19 @@ canvas {
   }
 
   #professions {
-    flex: 8;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    width: auto;
+    grid-template-columns: repeat(8, var(--phone-tag-width));
   }
 
-  .range-and-elite { flex: 3; gap: var(--gap); }
-  #ranges { flex: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #elite { flex: 1; grid-template-columns: minmax(0, 1fr); }
+  .range-and-elite { gap: var(--gap); }
+  #ranges, #elite { --tag-width: var(--phone-tag-width); }
+
+  #traits .tag-group {
+    --tag-width: var(--phone-tag-width);
+    justify-content: space-between;
+  }
 
   #traits {
-    --trait-width: 100%;
     grid-template-rows: repeat(2, 1fr);
     gap: 0;
     align-items: end;
