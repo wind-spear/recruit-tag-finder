@@ -211,3 +211,37 @@ canvas {
   .tag { font-size: 1.125rem; }
   .results { max-height: none; overflow: visible; }
 }
+
+@media (orientation: portrait) and (max-width: 600px) and (pointer: coarse) {
+  body {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  main {
+    position: fixed;
+    top: 0;
+    left: 100%;
+    width: 100dvh;
+    height: 100dvw;
+    max-width: none;
+    margin: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-radius: 0;
+    transform: rotate(90deg);
+    transform-origin: top left;
+  }
+
+  #graph {
+    --arc-space: 54px;
+    gap: 48px;
+  }
+
+  .top-row {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  #professions { width: auto; }
+}

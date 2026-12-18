@@ -18,26 +18,31 @@ async function loadJSON(path) {
 }
 
 function drawConnectors(pairs, buttons, chosen) {
-  const bounds = graph.getBoundingClientRect();
   const pixelRatio = window.devicePixelRatio || 1;
-  const width = Math.round(bounds.width * pixelRatio);
-  const height = Math.round(bounds.height * pixelRatio);
+  const width = Math.round(graph.clientWidth * pixelRatio);
+  const height = Math.round(graph.clientHeight * pixelRatio);
   if (canvas.width !== width) canvas.width = width;
   if (canvas.height !== height) canvas.height = height;
   const context = canvas.getContext("2d");
   if (!context) return;
   context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-  context.clearRect(0, 0, bounds.width, bounds.height);
+  context.clearRect(0, 0, graph.clientWidth, graph.clientHeight);
   context.lineCap = "round";
 
+  // Offsets keep canvas coordinates aligned with the tags after rotation.
   const positions = new Map();
   for (const [tag, button] of buttons) {
-    const rect = button.getBoundingClientRect();
+    let left = 0;
+    let top = 0;
+    for (let element = button; element !== graph; element = element.offsetParent) {
+      left += element.offsetLeft;
+      top += element.offsetTop;
+    }
     positions.set(tag, {
-      x: rect.left + rect.width / 2 - bounds.left,
-      top: rect.top - bounds.top,
-      bottom: rect.bottom - bounds.top,
-      width: rect.width,
+      x: left + button.offsetWidth / 2,
+      top,
+      bottom: top + button.offsetHeight,
+      width: button.offsetWidth,
     });
   }
   const scale = positions.values().next().value.width / 36;
